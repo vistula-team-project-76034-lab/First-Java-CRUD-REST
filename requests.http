@@ -1,0 +1,53 @@
+### All requests for the REST API (IntelliJ IDEA HTTP Client / VS Code REST Client)
+### Start the application first, then click the green arrow next to a request.
+
+### 1. Get all customers (200 OK)
+GET http://localhost:8080/api/customers
+
+### 2. Get a customer by ID (200 OK)
+GET http://localhost:8080/api/customers/1
+
+### 3. Customer that does not exist (404 Not Found)
+GET http://localhost:8080/api/customers/999
+
+### 4. Create a customer (201 Created)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Piotr",
+  "lastName": "Nowak",
+  "email": "piotr.nowak@example.com"
+}
+
+### 5. Invalid data (400 Bad Request)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Nowak",
+  "email": "not-an-email"
+}
+
+### 6. Update a customer (200 OK)
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Brown",
+  "email": "john.brown@example.com"
+}
+
+### 7. Filter customers by name (200 OK)
+GET http://localhost:8080/api/customers?name=John
+
+### 8. Delete a customer (204 No Content)
+DELETE http://localhost:8080/api/customers/2
+
+### 9. Application information (200 OK)
+GET http://localhost:8080/api/info
+
+### 10. Statistics (added by my partner via Pull Request)
+GET http://localhost:8080/api/customers/statistics
